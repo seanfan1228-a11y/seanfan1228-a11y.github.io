@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Segoe UI,Microsoft YaHei,sans-serif" role="img" aria-label="保险 RAG 复现架构">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle fill="#62758d" opacity=".34" cx="4" cy="4" r="1"/></pattern>
+<marker id="arrow" markerWidth="6" markerHeight="6" orient="auto" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#7596bf"/></marker>
+<marker id="brass" markerWidth="6" markerHeight="6" orient="auto" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#cdae75"/></marker></defs>
+<rect width="100%" height="100%" fill="#0c192b"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="34" y="62" fill="#efcf91" font-size="20" font-weight="600">POLICY ATLAS    /    DIFY</text>
+<text x="34" y="120" fill="#f3f7ff" font-size="34" font-weight="650">知识维护与问答分开，缺失证据定向补查</text>
+<g transform="translate(0 146)"><text x="31" y="38" fill="#efce90" font-size="20" font-weight="650">知识准备</text>
+<text x="153" y="38" fill="#9bb9dd" font-size="15" font-weight="500">KNOWLEDGE BASE  /  独立维护</text>
+<rect x="31" y="56" width="264" height="76" rx="10" fill="#152a43" stroke="#375675"/><g text-anchor="middle"><text x="163" y="87" fill="#eef5ff" font-size="20" font-weight="650">保单文档与版本</text>
+<text x="163" y="113" fill="#b2c6de" font-size="16" font-weight="500">产品目录 · 版本生效范围</text>
+</g><path d="M295 94h51" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="349" y="56" width="264" height="76" rx="10" fill="#152a43" stroke="#375675"/><g text-anchor="middle"><text x="481" y="87" fill="#eef5ff" font-size="20" font-weight="650">完整条款切分</text>
+<text x="481" y="113" fill="#b2c6de" font-size="16" font-weight="500">责任、限制与免责同段保留</text>
+</g><path d="M613 94h51" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="667" y="56" width="264" height="76" rx="10" fill="#152a43" stroke="#375675"/><g text-anchor="middle"><text x="799" y="87" fill="#eef5ff" font-size="20" font-weight="650">语义索引与元数据</text>
+<text x="799" y="113" fill="#b2c6de" font-size="16" font-weight="500">产品 · 业务场景 · 案例属性</text>
+</g><path d="M931 94h51" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="985" y="56" width="264" height="76" rx="10" fill="#292932" stroke="#906f40"/><g text-anchor="middle"><text x="1117" y="87" fill="#f3d398" font-size="20" font-weight="650">外部知识服务</text>
+<text x="1117" y="113" fill="#b2c6de" font-size="16" font-weight="500">按权限与版本提供检索</text>
+</g><text x="31" y="194" fill="#efce90" font-size="20" font-weight="650">在线问答</text>
+<text x="153" y="194" fill="#9bb9dd" font-size="15" font-weight="500">QUERY  /  每个子问题独立检索</text>
+<rect x="31" y="214" width="264" height="76" rx="10" fill="#152a43" stroke="#375675"/><g text-anchor="middle"><text x="163" y="245" fill="#eef5ff" font-size="20" font-weight="650">输入与身份校验</text>
+<text x="163" y="271" fill="#b2c6de" font-size="16" font-weight="500">确认访问权限和查询条件</text>
+</g><path d="M295 252h51" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="349" y="214" width="264" height="76" rx="10" fill="#152a43" stroke="#375675"/><g text-anchor="middle"><text x="481" y="245" fill="#eef5ff" font-size="20" font-weight="650">意图识别与问题拆解</text>
+<text x="481" y="271" fill="#b2c6de" font-size="16" font-weight="500">匹配产品和条款版本</text>
+</g><path d="M613 252h51" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="667" y="214" width="264" height="76" rx="10" fill="#152a43" stroke="#375675"/><g text-anchor="middle"><text x="799" y="245" fill="#eef5ff" font-size="20" font-weight="650">重写、召回与重排序</text>
+<text x="799" y="271" fill="#b2c6de" font-size="16" font-weight="500">最多 8 条取 5 条 · 阈值 0.16</text>
+</g><path d="M931 252h51" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="985" y="214" width="264" height="76" rx="10" fill="#292932" stroke="#906f40"/><g text-anchor="middle"><text x="1117" y="245" fill="#f3d398" font-size="20" font-weight="650">证据核验与引用摘要</text>
+<text x="1117" y="271" fill="#b2c6de" font-size="16" font-weight="500">检查证据缺口与漏答项</text>
+</g><path d="M1117 132v29H799v50" fill="none" stroke="#cdae75" stroke-width="2" marker-end="url(#brass)"/>
+<path d="M1117 290v82" fill="none" stroke="#cdae75" stroke-width="2" marker-end="url(#brass)"/>
+<text x="1128" y="338" fill="#e7c383" font-size="16" font-weight="500">可补缺口</text>
+<path d="M1003 290v42H799v40" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="841" y="324" fill="#a7c7e5" font-size="16" font-weight="500">直接送审</text>
+<rect x="985" y="375" width="264" height="76" rx="10" fill="#292932" stroke="#906f40"/><g text-anchor="middle"><text x="1117" y="406" fill="#f3d398" font-size="20" font-weight="650">定向补查一次</text>
+<text x="1117" y="432" fill="#b2c6de" font-size="16" font-weight="500">最多 6 条取 4 条 · 阈值 0.18</text>
+</g><path d="M985 413h-50" fill="none" stroke="#cdae75" stroke-width="2" marker-end="url(#brass)"/>
+<rect x="667" y="375" width="264" height="76" rx="10" fill="#152a43" stroke="#375675"/><g text-anchor="middle"><text x="799" y="406" fill="#eef5ff" font-size="20" font-weight="650">事实核验与统一评分</text>
+<text x="799" y="432" fill="#b2c6de" font-size="16" font-weight="500">核对引用、覆盖、条件和直接性</text>
+</g><path d="M667 413h-50" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="349" y="375" width="264" height="76" rx="10" fill="#292932" stroke="#906f40"/><g text-anchor="middle"><text x="481" y="406" fill="#f3d398" font-size="20" font-weight="650">审核决策</text>
+<text x="481" y="432" fill="#b2c6de" font-size="16" font-weight="500">返回原文 / 追问 / 人工 / 拒绝</text>
+</g><path d="M349 413h-50" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="31" y="375" width="264" height="76" rx="10" fill="#152a43" stroke="#375675"/><g text-anchor="middle"><text x="163" y="406" fill="#eef5ff" font-size="20" font-weight="650">审计与回执</text>
+<text x="163" y="432" fill="#b2c6de" font-size="16" font-weight="500">记录处理依据，校验后返回</text>
+</g><text x="33" y="339" fill="#aac1de" font-size="16" font-weight="500">产品、版本或权限异常保留原因，汇入统一审核。</text>
+</g><rect x="32" y="660" width="1216" height="96" rx="12" fill="#172c44"/><text x="54" y="700" fill="#efcf91" font-size="20" font-weight="600">放行要求</text>
+<text x="54" y="731" fill="#e0ebfa" font-size="19" font-weight="500">事实和业务规则通过，直接性逐问至少 8 / 10，总分超过 90。</text>
+<text x="931" y="714" fill="#b6cbe2" font-size="19" font-weight="500">复现设计 · 预设模型输出验证</text>
+</svg>

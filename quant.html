@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我把美股 Multi-Agent 研究、A 股四因子筛选和大赛模拟盘复盘整合到同一个工作台。研究时可以实时查看各阶段进度，盘后按日追踪候选变化、持仓损益和风险，调整策略前先做独立回测。">
+  <meta name="theme-color" content="#101216">
+  <title>Multi-Agent 金融投研工作台｜王一帆作品集</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=work213-2">
+  <script>try{if(localStorage.getItem('yw-color-mode')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#fafbfe'}}catch{}</script>
+  <script defer src="art.js"></script><script defer src="portfolio.js?v=work213-2"></script>
+</head>
+<body id="top" data-page="quant">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header">
+  <div class="shell headbar">
+    <a class="brand" href="index.html#top" aria-label="王一帆，首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 38" aria-hidden="true"><path fill="var(--brand)" d="M0 3h9l8 16 8-16h9L16.9 36z"/><path fill="currentColor" d="M15 3h8l8 16 8-16h9L31 36Z"/></svg><span class="wordmark"><strong>王一帆</strong><small>Applied AI &amp; Data Science</small></span></a>
+    <nav id="links" aria-label="主导航">
+      <a href="index.html#top" data-nav="home">首页</a>
+      <a href="index.html#demo-quant" data-nav="projects">精选项目</a>
+      <a href="index.html#experience" data-nav="experience">经历与技能</a>
+      <a href="#contact" data-contact>联系我</a>
+    </nav>
+    <div class="tools">
+      <a class="icon-btn github" aria-label="GitHub 主页" href="https://github.com/seanfan1228-a11y" target="_blank" rel="noopener"><svg class="icon i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55l-.02-2.14c-3.2.7-3.88-1.35-3.88-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.24 3.36.94.1-.74.4-1.24.73-1.52-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18.92-.26 1.91-.38 2.88-.38s1.96.12 2.88.38c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14l-.01 3.12c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+      <button class="icon-btn theme" type="button" aria-label="切换浅色模式"><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14a9 9 0 0 1-11-11A9.3 9.3 0 1 0 20.8 14z"/></svg><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+      <a href="assets/yifan-wang-resume.pdf" target="_blank" rel="noopener" class="button dark resume"><svg class="icon i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5zM14 2.5v6h6M8 13h8M8 17h6"/></svg>查看简历</a>
+      <button class="icon-btn menu" aria-expanded="false" aria-controls="links" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="shell case-hero" aria-labelledby="case-title">
+    <div class="case-breadcrumb"><a href="index.html#demo-quant">项目案例</a><span aria-hidden="true">/</span><span aria-current="page">Multi-Agent 金融投研工作台</span></div>
+    <div class="case-intro"><div><p class="eyebrow">香港资管通量化投资大赛 · 2026.09–11</p>
+      <h1 id="case-title">Multi-Agent 金融投研工作台</h1>
+      <p class="case-dek">我把美股 Multi-Agent 研究、A 股四因子筛选和大赛模拟盘复盘整合到同一个工作台。研究时可以实时查看各阶段进度，盘后按日追踪候选变化、持仓损益和风险，调整策略前先做独立回测。</p>
+      <ul class="tags" aria-label="技术与方法"><li>TradingAgents</li><li>RQData</li><li>风险归因</li><li>策略验证</li></ul>
+      <div class="actions"><a class="button primary" href="https://seanfan1228-a11y.github.io/quant-research-workbench/" target="_blank" rel="noopener">打开投研工作台</a><a class="text-link" href="https://seanfan1228-a11y.github.io/quant-research-workbench/cases.html#agents" target="_blank" rel="noopener">查看投研案例</a><a class="text-link" href="https://github.com/seanfan1228-a11y/quant-research-workbench" target="_blank" rel="noopener">GitHub 源码</a></div></div><div class="cover quant"><canvas width="900" height="446" data-art="quant" aria-hidden="true"></canvas></div></div>
+  </section>
+  <div class="case-band">
+      <dl class="shell case-metrics">
+        <div><dt>初始股票池</dt><dd>300 只</dd></div>
+        <div><dt>有效标的</dt><dd>279 只</dd></div>
+        <div><dt>候选股票池</dt><dd>20 只</dd></div>
+      </dl>
+    </div>
+    <div class="shell case-article">
+      <div class="case-main"><div class="case-tabs" role="tablist" aria-label="案例章节"><button id="tab-0" role="tab" aria-controls="pane-0" aria-selected="true">多智能体</button><button id="tab-1" role="tab" aria-controls="pane-1" aria-selected="false">每日监控</button><button id="tab-2" role="tab" aria-controls="pane-2" aria-selected="false">策略调整</button><button id="tab-3" role="tab" aria-controls="pane-3" aria-selected="false">竞赛复盘</button></div><section id="pane-0" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+<h2>多位 Agent 如何处理相互矛盾的信号？</h2>
+<div class="case-action"><a class="text-link" href="https://seanfan1228-a11y.github.io/quant-research-workbench/cases.html#agents" target="_blank" rel="noopener">核对 AAPL 研报的来源缺口 ↗</a></div>
+
+<p>AAPL 归档中的均线信号偏强，但财报披露日期未核实，公司新闻也有缺口。为把价格规则与研报观点分开，我在 TradingAgents 中拆分研究任务，分别配置各角色的输入范围与提示词。</p>
+<p><strong>并行研究</strong>　基本面 Agent 读财报，技术面 Agent 检查价格与成交量，新闻和情绪 Agent 整理事件及市场反应。每个角色先独立给出依据。</p>
+<p><strong>多空辩论与风险评审</strong>　多空双方整理支持和反对的证据，风险 Agent 再检查结论冲突、缺失来源和需要人工确认的判断。</p>
+<div class="equation"><p><strong>实时进度</strong>　本地工作台在任务排队和运行期间每 2.5 秒查询一次状态。遇到来源缺失，报告会标明“存在数据缺口”，读者可展开原始材料核查。</p></div>
+<figure class="case-figure"><button type="button" class="expand" aria-label="放大查看美股研究 · 并行取证与风险复核"><img loading="lazy" src="assets/research-roles.svg" alt="美股研究 · 并行取证与风险复核"></button><figcaption>美股研究 · 并行取证与风险复核</figcaption></figure><figure class="case-figure"><button class="expand" aria-label="放大查看归档截图"><img loading="lazy" src="assets/agent-report.png" alt="AAPL 多智能体研究报告的归档界面"></button><figcaption>Agent 研报 · 多空观点、风险评审与资料缺口</figcaption></figure><details class="extra-figure"><summary>展开查看市场背景与基准走势</summary><figure class="case-figure"><button type="button" class="expand" aria-label="放大查看美股观察池与市场基准"><img loading="lazy" src="assets/us-market.png" alt="美股观察池与市场基准"></button><figcaption>美股观察池与市场基准</figcaption></figure></details>
+</section>
+<section id="pane-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+<h2>每天更新排名，如何解释新进和退出？</h2>
+<div class="case-action"><a class="text-link" href="https://seanfan1228-a11y.github.io/quant-research-workbench/cases.html#daily" target="_blank" rel="noopener">对比两只候选的排名变化 ↗</a></div>
+
+<p>我通过 RQData 读取沪深 300 历史成分、行情和财务数据，过滤 ST、停牌、流动性不足及数据缺失的标的。一次运行中，300 只股票剩下 279 只，按动量、低波动、估值和盈利能力等权打分，每个行业最多保留 4 只，最终选出 20 只。</p>
+<p><strong>日常监控</strong>　每日增量更新行情与因子快照，生成候选变化、行业暴露、模拟持仓损益及回撤报告。行情日、财务因子日与账本日分别核验。校验失败时保留上次有效结果并标明日期。</p>
+<div class="equation"><p><strong>归因实例</strong>　2026 年 11 月 18 日，云铝股份进入候选池，综合分比前一天提高 3.09 分。动量贡献 +3.18 分，其余因子合计约 −0.09 分。同期中国太保得分增加 0.09 分却退出名单，还需核对相对排名和行业名额。</p></div>
+<figure class="case-figure"><button class="expand" aria-label="放大查看归档截图"><img width="1521" height="688" src="assets/quant-overview.png" alt="A 股市场总览显示行情日期、财务因子日期、前瞻账本日和日报日期" loading="lazy"></button><figcaption>公开 Demo 的归档截图。行情日、因子日、前瞻账本日和日报日分别显示，便于核对数据时点。</figcaption></figure>
+</section>
+<section id="pane-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
+<h2>金融板块的目标权重上限该不该调低？</h2>
+<details class="extra-figure"><summary>查看回测对照图</summary><figure class="case-figure"><button type="button" class="expand" aria-label="放大查看净收益与回撤幅度对照"><img loading="lazy" src="assets/strategy-test.svg" alt="净收益与回撤幅度对照"></button><figcaption>净收益与回撤幅度对照</figcaption></figure></details>
+
+<div class="case-action"><a class="text-link" href="https://seanfan1228-a11y.github.io/quant-research-workbench/cases.html#strategy" target="_blank" rel="noopener">查看行业权重上限实验 ↗</a></div>
+
+<p>我用独立研究版本检验集中度风险。原规则下，银行与非银金融合计最多入选 8 只。我把上限改为 6 只，保持四因子权重、调仓频率和交易成本假设一致，比较历史表现。</p>
+<div class="comparison">
+<table><caption>A 股历史回测 · 2024.01.02 至 2026.09.04</caption>
+<thead><tr><th scope="col">金融目标上限</th><th scope="col">累计净收益</th><th scope="col">最大回撤幅度</th></tr></thead>
+<tbody><tr><th scope="row">40% · 原版</th><td>48.06%</td><td>13.97%</td></tr>
+<tr><th scope="row">30% · 测试版</th><td>45.73%</td><td>14.36%</td></tr></tbody></table>
+<small>历史模拟，单边交易成本 0.10%。权重上限适用于月末目标组合。两组结果均与竞赛模拟盘独立核算。</small></div>
+<p><strong>调整决策</strong>　降低集中度后，全区间最大回撤幅度增加了 0.39 个百分点。我保留原策略继续前瞻模拟，将新规则留在研究版本，另做分段验证和成本压力测试。</p>
+<p><strong>执行节奏</strong>　每天更新候选，月末才生成调仓信号，下一交易日开盘模拟执行。涉及因子、权重或筛选规则的修改，需登记新版本、独立回测并经人工复核，保留原版记录。</p>
+</section>
+<section id="pane-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+<h2>每天的模拟盘损益来自哪里？</h2>
+<div class="case-action"><a class="text-link" href="https://seanfan1228-a11y.github.io/quant-research-workbench/output/agent_console/competition.html" target="_blank" rel="noopener">打开竞赛模拟盘报告 ↗</a></div>
+
+<div class="case-action"><a class="text-link" href="https://seanfan1228-a11y.github.io/quant-research-workbench/cases.html#paper" target="_blank" rel="noopener">查看模拟盘复盘方法 ↗</a></div>
+
+<p>我把 IBKR Paper 竞赛报表单独接入复盘页面，按报告日查看净资产、现金与持仓权重，再按基础币种拆解单日和区间损益。</p>
+<p><strong>损益归因</strong>　分别列出证券盯市变动、汇率折算、应计利息变化与待核对差额。持仓集中度能说明风险敞口，归因到单只证券则需要逐标的明细。</p>
+<p><strong>结果核验</strong>　更新前检查报表日期和收益口径。公开工作台分别展示研究归档、A 股前瞻模拟与竞赛模拟盘快照，读者可以按日期回查依据。</p>
+<div class="equation"><p><strong>数据时效</strong>　实时刷新的是本地 Agent 任务进度。市场数据和竞赛报表按各自日期更新，工作台用于研究及模拟复盘，不执行真实交易。</p></div>
+</section>
+</div>
+<aside class="case-aside" aria-labelledby="my-role">
+<h2 id="my-role">我的职责</h2>
+<p>我设计量化引擎与多智能体的分工，整合数据源和研究报告，搭建日常监控、策略对照实验与异常复核流程。</p>
+<h3>工作台运行节奏</h3>
+<ol>
+<li>任务运行时 · 刷新 Agent 进度</li>
+<li>每日 · 更新候选与风险日报</li>
+<li>按报表日 · 核对竞赛模拟盘损益</li>
+<li>月末 · 生成模拟调仓信号</li>
+<li>调整规则前 · 回测与人工复核</li>
+</ol></aside>
+</div>
+<nav class="shell case-next" aria-label="项目浏览"><a class="text-link" href="index.html#demo-quant">返回项目列表</a><a class="text-link" href="market-screening.html">下一案例 · A 股筛选与相对强弱分析</a></nav>
+</main>
+<footer class="shell foot">
+  <span>© 2026 Yifan Wang</span><a href="mailto:1780644630@qq.com"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>1780644630@qq.com</a><a href="#top">返回顶部</a>
+</footer>
+<dialog id="contact" aria-labelledby="contact-title">
+  <button class="icon-btn close" aria-label="关闭"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  <p class="kicker">CONTACT</p><h2 id="contact-title">联系王一帆</h2>
+  <p>欢迎交流 AI 解决方案、FDE 和 AI Agent 应用开发相关的项目与机会。</p>
+  <div class="email"><a href="mailto:1780644630@qq.com"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>1780644630@qq.com</a><button type="button" class="icon-btn copy" aria-label="复制邮箱"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H5a2 2 0 0 0-2 2v10h2"/></svg></button></div>
+  <span role="status" class="copy-result"></span>
+  <div class="actions"><a class="button dark" href="assets/yifan-wang-resume.pdf" target="_blank" rel="noopener"><svg class="icon i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5zM14 2.5v6h6M8 13h8M8 17h6"/></svg>查看简历</a><a class="button outline" href="https://github.com/seanfan1228-a11y" target="_blank" rel="noopener"><svg class="icon i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55l-.02-2.14c-3.2.7-3.88-1.35-3.88-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.24 3.36.94.1-.74.4-1.24.73-1.52-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18.92-.26 1.91-.38 2.88-.38s1.96.12 2.88.38c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14l-.01 3.12c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a></div>
+</dialog>
+<dialog class="lightbox" aria-label="项目归档截图"><button class="icon-btn close" aria-label="关闭"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button><img alt="项目归档截图"></dialog>
+</body></html>

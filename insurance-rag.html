@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="王一帆在中精算咨询负责保险垂域知识库 RAG 问答系统的端到端架构与交付。通过意图路由、联合召回和人工复核处理相似条款与免责条件，100 条离线评测样本上的端到端准确率约为 92%。">
+  <meta name="theme-color" content="#101216">
+  <title>保险垂域知识库 RAG 问答系统｜王一帆作品集</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=work213-2">
+  <script>try{if(localStorage.getItem('yw-color-mode')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#fafbfe'}}catch{}</script>
+  <script defer src="art.js"></script><script defer src="portfolio.js?v=work213-2"></script>
+<style>
+.atlas-gallery,.atlas-gallery *,.atlas-modal,.atlas-modal *{box-sizing:border-box;min-width:0}
+.atlas-gallery{width:100%;min-width:0}
+.atlas-open,.atlas-picks button,.atlas-tools button{cursor:pointer;color:inherit;font:inherit;border:0;padding:0}
+.atlas-open,.atlas-picks button{overflow:hidden;border-radius:11px;display:block;position:relative;background:#0b1627;width:100%;color:white;box-shadow:0 0 0 1px #678ab04a}
+.atlas-open{aspect-ratio:1.6;cursor:zoom-in}
+.atlas-open img,.atlas-picks img{display:block;width:100%;height:100%;object-fit:contain}
+.atlas-open span{position:absolute;right:9px;bottom:9px;font-size:.8rem;padding:3px 7px;background:#0c182ada;border-radius:6px;color:white}
+.atlas-current,.atlas-tools{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.atlas-current{padding:.68rem 0;font-size:.91rem;line-height:1.45}
+.atlas-current a,.atlas-resources a,.atlas-resources button{color:var(--brand);font-weight:550;white-space:nowrap}
+.atlas-current a:hover,.atlas-resources a:hover,.atlas-resources button:hover{text-decoration:underline;text-underline-offset:4px}
+.atlas-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.atlas-picks button{aspect-ratio:2.65;border-radius:7px}
+.atlas-picks img{object-fit:cover;object-position:center 25%;opacity:.84}
+.atlas-picks span{position:absolute;inset:auto 0 0;text-align:left;padding:18px 8px 6px;font-size:.84rem;background:linear-gradient(transparent,#050e1af5 72%);text-shadow:0 1px 5px #000}
+.atlas-picks button[aria-pressed=true],.atlas-picks button:hover{outline:2px solid var(--brand);outline-offset:1px}
+dialog.atlas-modal{background:#0d192a;color:white;border:1px solid #3b526e;width:min(94vw,1540px);max-width:96vw;padding:14px 18px;margin:auto;max-height:96dvh;border-radius:16px}
+.atlas-modal::backdrop{background:#040810db}
+.atlas-modal[open]{display:flex;flex-direction:column}
+.atlas-tools{flex-shrink:0;font-size:.9rem;line-height:1.5}
+.atlas-tools strong{margin-right:auto;color:#f1d49d}
+.atlas-tools button{padding:.4rem .64rem;background:#1a324f;white-space:nowrap;border-radius:6px;flex:none}
+.at-frame{overflow:auto;min-height:0;margin:.72rem 0;background:#091422}
+.at-frame img{display:block;width:100%;max-height:70dvh;object-fit:contain}
+.at-frame.at-zoom img{width:auto;max-width:none;max-height:none;min-width:100%}
+.atlas-resources{display:flex;align-items:center;gap:.5rem 1.1rem;flex-wrap:wrap;margin-top:1.2rem}
+.atlas-resources a,.atlas-resources button{font-size:.9rem;background:transparent;border:none;padding:0;cursor:pointer}
+@media(max-width:860px){.atlas-gallery{margin-top:1.3rem}.atlas-current{font-size:.85rem}.atlas-tools{gap:.4rem;font-size:.84rem}.atlas-picks button{aspect-ratio:1.75}.atlas-tools span{font-size:.8rem}.atlas-tools button{padding:.38rem .5rem}dialog.atlas-modal{padding:10px}}
+</style><style>
+body[data-page="insurance-rag"] .case-intro{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:4%}
+body[data-page="insurance-rag"] .case-hero h1{font-size:clamp(1.75rem,2.45vw,2.5rem);line-height:1.34}
+body[data-page="insurance-rag"] .case-breadcrumb{margin-bottom:1.25rem}
+body[data-page="insurance-rag"] .case-main{min-width:0}
+.atlas-bench{background:var(--ground);margin-top:1.2rem;padding:1.1rem;border-radius:12px;border:1px solid var(--line)}
+.atlas-bench h3{font-size:1.05rem;margin-bottom:.55rem}
+.atlas-bench table{width:100%;border-collapse:collapse;margin:.8rem 0;text-align:left;font-variant-numeric:tabular-nums}
+.atlas-bench tr{border-bottom:1px solid var(--line)}
+.atlas-bench th,.atlas-bench td{padding:.48rem 0;font-size:.92rem}
+.atlas-bench tbody tr:nth-child(2){color:var(--brand)}
+@media(max-width:860px){body[data-page="insurance-rag"] .case-intro{display:block}.case-hero .atlas-gallery{margin-top:1.35rem}.atlas-bench{padding:.82rem}.atlas-bench td,.atlas-bench th{font-size:.81rem}}
+</style>
+</head>
+<body id="top" data-page="insurance-rag">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header">
+  <div class="shell headbar">
+    <a class="brand" href="index.html#top" aria-label="王一帆，首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 38" aria-hidden="true"><path fill="var(--brand)" d="M0 3h9l8 16 8-16h9L16.9 36z"/><path fill="currentColor" d="M15 3h8l8 16 8-16h9L31 36Z"/></svg><span class="wordmark"><strong>王一帆</strong><small>Applied AI &amp; Data Science</small></span></a>
+    <nav id="links" aria-label="主导航">
+      <a href="index.html#top" data-nav="home">首页</a>
+      <a href="index.html#demo-insurance-rag" data-nav="projects">精选项目</a>
+      <a href="index.html#experience" data-nav="experience">经历与技能</a>
+      <a href="#contact" data-contact>联系我</a>
+    </nav>
+    <div class="tools">
+      <a class="icon-btn github" aria-label="GitHub 主页" href="https://github.com/seanfan1228-a11y" target="_blank" rel="noopener"><svg class="icon i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55l-.02-2.14c-3.2.7-3.88-1.35-3.88-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.24 3.36.94.1-.74.4-1.24.73-1.52-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18.92-.26 1.91-.38 2.88-.38s1.96.12 2.88.38c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14l-.01 3.12c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+      <button class="icon-btn theme" type="button" aria-label="切换浅色模式"><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14a9 9 0 0 1-11-11A9.3 9.3 0 1 0 20.8 14z"/></svg><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+      <a href="assets/yifan-wang-resume.pdf" target="_blank" rel="noopener" class="button dark resume"><svg class="icon i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5zM14 2.5v6h6M8 13h8M8 17h6"/></svg>查看简历</a>
+      <button class="icon-btn menu" aria-expanded="false" aria-controls="links" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="shell case-hero" aria-labelledby="case-title">
+    <div class="case-breadcrumb"><a href="index.html#demo-insurance-rag">项目案例</a><span aria-hidden="true">/</span><span aria-current="page">保险垂域知识库 RAG 问答系统</span></div>
+    <div class="case-intro"><div><p class="eyebrow">中精算咨询（香港） · 企业知识库</p>
+      <h1 id="case-title">保险垂域知识库 RAG 问答系统</h1>
+      <p class="case-dek">我负责保险知识库的架构设计与问答服务交付。顾问查住院保障时，系统先锁定产品和业务场景，再联合检索给付条件、等待期与免责条款。顾问可以逐条核对原文，缺少关键依据的回答交由人工复核。</p>
+      <ul class="tags" aria-label="技术与方法"><li>意图路由</li><li>向量检索</li><li>Prompt 工程</li><li>离线评测</li></ul>
+      <div class="actions">
+        <a class="button primary" href="https://seanfan1228-a11y.github.io/insurance-rag-python/" target="_blank" rel="noopener">打开问答工作台</a><a class="text-link" href="https://seanfan1228-a11y.github.io/insurance-rag-python/audit.html#grade" target="_blank" rel="noopener">试验审核规则</a>
+      <a class="text-link" href="https://github.com/seanfan1228-a11y/insurance-rag-python" target="_blank" rel="noopener">GitHub 源码</a></div></div><div class="atlas-gallery" aria-label="保险问答成果图集">
+  <button type="button" class="atlas-open" aria-label="放大当前成果图"><img src="assets/atlas-answer.png" alt="A-01 的保障、等待期和免责条件共同展示，点选左侧结论可以核对右侧原文。"><span>放大查看</span></button>
+  <div class="atlas-current"><span aria-live="polite">点选回答，核对高亮原文</span><a href="https://seanfan1228-a11y.github.io/insurance-rag-python/#lab" target="_blank" rel="noopener">试问保单</a></div>
+  <div class="atlas-picks" role="group" aria-label="选择成果图"><button type="button" aria-pressed="true" data-caption="点选回答，核对高亮原文" data-desc="A-01 的保障、等待期和免责条件共同展示，点选左侧结论可以核对右侧原文。" data-href="https://seanfan1228-a11y.github.io/insurance-rag-python/#lab" data-action="试问保单"><img src="assets/atlas-answer.png" loading="lazy" alt=""><span>问答溯源</span></button>
+<button type="button" aria-pressed="false" data-caption="拦截原文中没有的给付承诺" data-desc="模拟草稿新增一条无依据的结论。核验面板保留原文、违规句和人工复核原因。" data-href="https://seanfan1228-a11y.github.io/insurance-rag-python/#evidence" data-action="检查检索证据"><img src="assets/atlas-review.png" loading="lazy" alt=""><span>草稿审核</span></button>
+<button type="button" aria-pressed="false" data-caption="哪些内容应该留在同一个片段里" data-desc="按 Notion 字段复现分类。A-01 把给付、限制和免责保存在同一片段中，侧栏标出起止位置。" data-href="https://seanfan1228-a11y.github.io/insurance-rag-python/#knowledge" data-action="对照切分边界"><img src="assets/atlas-knowledge.png" loading="lazy" alt=""><span>知识切分</span></button>
+<button type="button" aria-pressed="false" data-caption="相同的 15 道合成题，比较三组 Top-K" data-desc="点选失败题可按相同参数复跑。合成集只用于演示，与实习项目的 100 条样本分开统计。" data-href="https://seanfan1228-a11y.github.io/insurance-rag-python/#eval" data-action="运行对照评测"><img src="assets/atlas-eval.png" loading="lazy" alt=""><span>对照评测</span></button>
+<button type="button" aria-pressed="false" data-caption="条款入库与在线检索如何衔接" data-desc="Dify 复现设计。产品目录和版本独立维护，逐问检索，有缺口时最多补查一次。" data-href="https://seanfan1228-a11y.github.io/insurance-rag-python/#design" data-action="看架构设计"><img src="assets/atlas-architecture.svg" loading="lazy" alt=""><span>系统架构</span></button>
+<button type="button" aria-pressed="false" data-caption="证据充分、可补查与无法补查" data-desc="从 Dify 导出文件提取的分支图，保留真实节点编号和连线。完整图含 50 个节点、58 条连线。" data-href="https://seanfan1228-a11y.github.io/insurance-rag-python/workflow.svg" data-action="查看全部节点"><img src="assets/atlas-dify.svg" loading="lazy" alt=""><span>Dify 分支</span></button></div>
+</div></div>
+  </section>
+  <div class="case-band">
+      <dl class="shell case-metrics">
+        <div><dt>实习项目 · 端到端准确率</dt><dd>约 92%</dd></div>
+        <div><dt>离线评测样本</dt><dd>100 条</dd></div>
+        <div><dt>原项目召回配置</dt><dd>Top 3</dd></div>
+      </dl>
+    </div>
+    <div class="shell case-article">
+      <div class="case-main"><div class="case-tabs" role="tablist" aria-label="案例章节"><button id="tab-0" role="tab" aria-controls="pane-0" aria-selected="true">业务问题</button><button id="tab-1" role="tab" aria-controls="pane-1" aria-selected="false">检索设计</button><button id="tab-2" role="tab" aria-controls="pane-2" aria-selected="false">离线评测</button><button id="tab-3" role="tab" aria-controls="pane-3" aria-selected="false">失败复盘</button><button id="tab-4" role="tab" aria-controls="pane-4" aria-selected="false">工程复现</button></div>
+        <section id="pane-0" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+    <h2>检索到了“住院”，为什么还会答错？</h2>
+      <p>保险产品的条款用语高度相似。向量检索可能命中另一款产品的近似条款，也可能只找回保障责任，遗漏等待期或免责约定。两种情况都会让一段看似有依据的回答得出错误结论。</p>
+      <div class="equation"><p><strong>示例问题</strong>　投保前已确诊，过了等待期再住院，能报销吗？</p>
+      <p>系统需要在同一产品下核对住院保障、等待期和既往症免责。若只检索到前两项，就不能据此判断能否报销。缺失的免责依据需要人工复核。</p></div>
+      <p>我把评测拆成两步，先查检索结果有没有覆盖关键条款，再看最终回答有没有忠实表达这些条件。</p>
+    <div class="atlas-resources"><button type="button" data-atlas-show="0">放大问答溯源</button><a href="https://seanfan1228-a11y.github.io/insurance-rag-python/" target="_blank" rel="noopener">在线核对一条回答</a></div>
+    </section>
+    <section id="pane-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+      <h2>先限定检索范围，再核对责任与限制</h2>
+      <p>我在 Dify 中编排 RAG 工作流，把文档解析入库、意图路由、向量检索、模型生成和人工复核串联起来。</p>
+      <p><strong>知识组织与切分</strong>　我按产品、业务场景和案例属性组织资料。切分时以完整条款为边界，同一责任下的给付条件和例外一起保留。独立成条的免责约定单独建片段，检索时与责任条款一并核对。</p>
+      <p><strong>意图识别与检索</strong>　先识别查询涉及的产品与场景，再在对应范围内做向量检索。例如，问题同时涉及住院和既往症时，检索需要覆盖保障责任与免责两类证据。</p>
+      <p><strong>生成与人工复核</strong>　我用提示词限定模型只能依据检索到的原文回答，并保留条款出处。缺少决定性条件时，工作流停止自动作答并转交人工。</p>
+    <div class="equation"><p><strong>切分示例 · A-01</strong>　同一条款中的给付规则、等待期与免责保留在一个片段。若问题只问等待期如何计算，还能单独召回含入院日期判定依据的 A-02。</p></div>
+<div class="atlas-resources"><button type="button" data-atlas-show="3">查看切分示例</button><a href="https://seanfan1228-a11y.github.io/insurance-rag-python/#knowledge" target="_blank" rel="noopener">试用条款库</a><a href="https://raw.githubusercontent.com/seanfan1228-a11y/insurance-rag-python/main/evidence/notion-chunking.png" target="_blank" rel="noopener">Notion 原始截图</a><a href="https://app.notion.com/p/42a86db8cac081b0ad97c3d6ffda693a?v=42a86db8cac081709f2c000cda81dae9" target="_blank" rel="noopener">Notion 原库（需权限）</a></div>
+    </section>
+    <section id="pane-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
+      <h2>原项目为什么选择 Top 3？</h2>
+<div class="case-action"><a class="text-link" href="https://seanfan1228-a11y.github.io/insurance-rag-python/audit.html#recall" target="_blank" rel="noopener">查看 B-01 为什么排在第四位 ↗</a></div><details class="extra-figure"><summary>查看合成题的召回顺序</summary><img src="assets/recall.svg" alt="四个子问需要四条证据，Top 3 漏掉 B-01"></details>
+
+      <p>我构建了包含 100 条样本的评测集，覆盖直接事实查询、同义改写、多条件跨文档推理、边界与免责、信息不足时拒答五类场景。</p>
+      <p><strong>控制变量实验</strong>　固定问题、知识库和生成配置，仅改变召回数量，对比 Top 3、Top 5 和 Top 8。更多片段可能补全证据，也可能引入措辞相近却不适用的条款。综合证据覆盖与噪声，原项目最终采用 Top 3。</p>
+      <div class="equation"><p><strong>检索命中率</strong>　应该找到的条款有没有出现在检索结果里？</p>
+      <p><strong>端到端准确率</strong>　最终回答是否符合原文、覆盖关键限制，并在证据不足时正确拒答？原项目在这组样本上的结果约为 92%。</p></div>
+    <div class="atlas-bench"><h3>公开演示 · 15 道独立合成题</h3><p>限定产品和场景后，12 道题要求引用，其余 3 道验证追问或复核。</p>
+<table><thead><tr><th>召回</th><th>证据命中</th><th>逐题通过</th><th>额外片段</th></tr></thead><tbody><tr><th>Top 3</th><td>11 / 12</td><td>14 / 15</td><td>11</td></tr><tr><th>Top 5</th><td>12 / 12</td><td>15 / 15</td><td>16</td></tr><tr><th>Top 8</th><td>12 / 12</td><td>15 / 15</td><td>19</td></tr></tbody></table>
+<p>这组样例里，Top 5 补全了多条件问题的证据。继续增至 Top 8，多取了 3 个额外片段，通过题数不变。原项目的选型依据为上面的 100 题实验。</p></div>
+<div class="atlas-resources"><button type="button" data-atlas-show="4">查看逐题判定</button><a href="https://seanfan1228-a11y.github.io/insurance-rag-python/#eval" target="_blank" rel="noopener">重新运行评测</a></div>
+    </section>
+    <section id="pane-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+      <h2>逐题验收与错误归因</h2>
+<div class="case-action"><a class="text-link" href="https://seanfan1228-a11y.github.io/insurance-rag-python/audit.html#claim" target="_blank" rel="noopener">对比错误草稿和原文 ↗</a></div>
+
+      <p>我将错误样本按原因归类，为每一类问题确定排查顺序和改进措施。</p>
+      <ul>
+        <li><strong>数据缺失</strong>　核对源文档、解析结果和入库记录，补齐遗漏条款。</li>
+        <li><strong>召回截断</strong>　检查意图路由、切分边界和候选排序，定位关键证据在哪一步丢失。</li>
+        <li><strong>生成幻觉</strong>　对照原文查找模型自行补充的结论，收紧提示词约束。</li>
+        <li><strong>依据不足</strong>　检查系统是否在缺少必要条件时正确拒答并转人工。</li>
+      </ul>
+      <p>我把这套归因方法整理成复盘流程，用同一批问题回归验证改动。问答服务经过逐题人工验收后对客开放，业务人员可以从回答直接回查原文，减少逐份翻阅条款和手工组织答复的工作。</p>
+    <div class="equation"><p><strong>复核示例</strong>　如果草稿声称“所有费用均可全额给付”，但引用的原文包含免赔额和比例限制，系统须拦截该句，并保留上下文与核验原因。</p></div><div class="atlas-resources"><button type="button" data-atlas-show="5">查看拦截前后对照</button><a href="https://seanfan1228-a11y.github.io/insurance-rag-python/#evidence" target="_blank" rel="noopener">在证据核验中模拟错误草稿</a></div>
+    </section>
+    <section id="pane-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0"><h2>公开 Demo 与 Dify 复现流程</h2>
+<div class="case-action"><a class="text-link" href="https://seanfan1228-a11y.github.io/insurance-rag-python/audit.html#grade" target="_blank" rel="noopener">调整直接性分数，检查审核结果 ↗</a></div>
+
+      <p><strong>Python Demo</strong>　使用虚构保单演示条款检索和引用核查。约 92% 的准确率来自实习项目的离线评测。</p>
+        <p><strong>Notion 与 Dify 复现版</strong>　我用 Notion 展示条款分类和切分，在 Dify 中编排检索与审核流程。我将产品别名、条款版本和评分规则放在工作流外维护。完成权限校验后，先识别意图、拆分问题，再匹配产品与版本，分别重写查询。</p>
+        <p>首轮最多召回 8 条，重排阈值为 0.16，保留最多 5 条。证据不足或摘要漏答时，只针对缺口补查一次，最多召回 6 条，重排阈值为 0.18，保留最多 4 条。最后核验条款原文、逐问覆盖和适用条件。</p>
+        <div class="equation"><p><strong>评分示例</strong>　前三项满分时，直接性只有 1 分的回答虽然总分达到 91 分，仍需人工复核。整体与各子问的直接性都至少为 8/10，且总分超过 90 分，才允许返回答案。</p></div>
+        <p>补检索和评分规则属于后续复现设计，已用合成条款和预设模型输出进行本地验证。云端草稿尚未接入实际模型与服务。</p><div class="atlas-resources"><button type="button" data-atlas-show="1">复现架构图</button><button type="button" data-atlas-show="2">首轮检索分支</button><a href="https://seanfan1228-a11y.github.io/insurance-rag-python/#design" target="_blank" rel="noopener">查看完整 50 节点流程</a><a href="https://cloud.dify.ai/app/8daef345-fb39-4a52-93fd-47aade47f1d4/workflow" target="_blank" rel="noopener">Dify 原画布（需权限）</a></div>
+    </section>
+      </div>
+      <aside class="case-aside" aria-labelledby="my-role">
+        <h2 id="my-role">我的职责</h2>
+        <p>我主导条款切分、意图路由和召回策略的选型，设计离线评测，并根据错误样本迭代工作流。</p>
+        <h3>原项目处理流程</h3>
+        <ol>
+          <li>解析文档并组织知识</li>
+          <li>识别查询意图并路由</li>
+          <li>联合召回保障责任与限制条件</li>
+          <li>依据原文生成并附条款出处</li>
+          <li>证据不足时转人工</li>
+        </ol>
+      </aside>
+    </div>
+    <nav class="shell case-next" aria-label="项目浏览"><a class="text-link" href="index.html#demo-insurance-rag">返回项目列表</a><a class="text-link" href="quant.html">下一案例 · Multi-Agent 金融投研工作台</a></nav>
+</main>
+<footer class="shell foot">
+  <span>© 2026 Yifan Wang</span><a href="mailto:1780644630@qq.com"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>1780644630@qq.com</a><a href="#top">返回顶部</a>
+</footer>
+<dialog id="contact" aria-labelledby="contact-title">
+  <button class="icon-btn close" aria-label="关闭"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  <p class="kicker">CONTACT</p><h2 id="contact-title">联系王一帆</h2>
+  <p>欢迎交流 AI 解决方案、FDE 和 AI Agent 应用开发相关的项目与机会。</p>
+  <div class="email"><a href="mailto:1780644630@qq.com"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>1780644630@qq.com</a><button type="button" class="icon-btn copy" aria-label="复制邮箱"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H5a2 2 0 0 0-2 2v10h2"/></svg></button></div>
+  <span role="status" class="copy-result"></span>
+  <div class="actions"><a class="button dark" href="assets/yifan-wang-resume.pdf" target="_blank" rel="noopener"><svg class="icon i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5zM14 2.5v6h6M8 13h8M8 17h6"/></svg>查看简历</a><a class="button outline" href="https://github.com/seanfan1228-a11y" target="_blank" rel="noopener"><svg class="icon i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55l-.02-2.14c-3.2.7-3.88-1.35-3.88-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.7 1.24 3.36.94.1-.74.4-1.24.73-1.52-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18.92-.26 1.91-.38 2.88-.38s1.96.12 2.88.38c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14l-.01 3.12c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a></div>
+</dialog>
+
+<dialog class="atlas-modal" aria-label="保险问答成果大图">
+  <div class="atlas-tools"><strong></strong><button type="button" class="at-size" aria-pressed="false">原始尺寸</button><button type="button" class="at-close">关闭</button></div>
+  <div class="at-frame"><img alt=""></div>
+  <div class="atlas-tools"><button type="button" class="at-prev">上一张</button><span aria-live="polite"></span><button type="button" class="at-next">下一张</button></div>
+</dialog>
+<script>
+(()=>{
+ const g=document.querySelector('.atlas-gallery'),d=document.querySelector('.atlas-modal');
+ const btns=Array.from(g.querySelectorAll('.atlas-picks button'));
+ const cur=g.querySelector('.atlas-current'), frame=d.querySelector('.at-frame'), large=frame.querySelector('img'), zoom=d.querySelector('.at-size');
+ let n=0;
+ function size(full){
+   zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'适应屏幕':'原始尺寸';
+   frame.classList.toggle('at-zoom',full);frame.scrollTo(0,0);
+ }
+ function display(next){
+   n=(next+btns.length)%btns.length;const b=btns[n];
+   btns.forEach((it,i)=>it.setAttribute('aria-pressed',String(n===i)));
+   const sm=g.querySelector('.atlas-open img');
+   sm.src=b.querySelector('img').src;sm.alt=b.dataset.desc;
+   cur.firstElementChild.textContent=b.dataset.caption;
+   cur.lastElementChild.href=b.dataset.href;cur.lastElementChild.textContent=b.dataset.action;
+   if(d.open){
+     size(false);large.src=sm.src;large.alt=sm.alt;
+     d.querySelector('strong').textContent=b.textContent+'  ·  '+(n+1)+' / '+btns.length;
+     d.querySelector('span').textContent=b.dataset.desc;
+   }
+ }
+ btns.forEach((b,i)=>b.onclick=()=>display(i));
+ g.querySelector('.atlas-open').onclick=()=>{d.showModal();display(n)};
+ d.querySelector('.at-close').onclick=()=>d.close();
+ d.querySelector('.at-prev').onclick=()=>display(n-1);
+ d.querySelector('.at-next').onclick=()=>display(n+1);
+ zoom.onclick=()=>size(!frame.classList.contains('at-zoom'));
+ d.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();display(n+(e.key==='ArrowLeft'?-1:1))}};
+ d.onclick=e=>{if(e.target===d)d.close()};
+ document.querySelectorAll('[data-atlas-show]').forEach(b=>b.onclick=()=>{d.showModal();display(Number(b.dataset.atlasShow))});
+})();
+</script>
+</body></html>

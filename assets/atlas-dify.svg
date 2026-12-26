@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Segoe UI,Microsoft YaHei,sans-serif" role="img" aria-label="Dify 导出工作流中的证据判断及补检索分支">
+<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle fill="#62758d" opacity=".34" cx="4" cy="4" r="1"/></pattern>
+<marker id="arrow" markerWidth="6" markerHeight="6" orient="auto" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#7596bf"/></marker>
+<marker id="brass" markerWidth="6" markerHeight="6" orient="auto" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#cdae75"/></marker></defs>
+<rect width="100%" height="100%" fill="#0c192b"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="55" y="65" fill="#efcf91" font-size="18" font-weight="600">DIFY   /   WORKFLOW  EXCERPT</text>
+<text x="55" y="125" fill="#fff" font-size="39" font-weight="700">证据缺口如何处理？</text>
+<text x="55" y="164" fill="#acc5e3" font-size="22" font-weight="500">首轮检索后的三条路径，保留导出节点 ID 和连接。</text>
+<text x="984" y="91" fill="#efcf91" font-size="19" font-weight="500">50 个节点   /   58 条连线</text>
+<text x="984" y="129" fill="#acc5e3" font-size="19" font-weight="500">完整流程见系统架构页</text>
+<path d="M405 281H449" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M812 281H857" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M948 326V370H225V500" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1040 326V417H632V500" fill="none" stroke="#cdae75" stroke-width="2" marker-end="url(#brass)"/>
+<path d="M1132 326V483H1040V500" fill="none" stroke="#cdae75" stroke-width="2" marker-end="url(#brass)"/>
+<path d="M225 593V659" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M632 593V659" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1040 593V659" fill="none" stroke="#7596bf" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="258" y="462" fill="#bddbff" font-size="21" font-weight="650">证据充分</text>
+<text x="653" y="462" fill="#f5cf85" font-size="21" font-weight="650">有可补的缺口</text>
+<text x="973" y="462" fill="#f5cf85" font-size="21" font-weight="650">无法补查</text>
+<rect x="45" y="236" width="360" height="90" rx="12" fill="#192e48" stroke="#415982"/><text x="65" y="266" fill="#9dc8ff" font-size="16" font-weight="600">HTTP-REQUEST    /    260</text>
+<text x="65" y="302" fill="#f3f7ff" font-size="22" font-weight="700">首轮检索｜重排与分数过滤</text>
+<rect x="452" y="236" width="360" height="90" rx="12" fill="#192e48" stroke="#415982"/><text x="472" y="266" fill="#9dc8ff" font-size="16" font-weight="600">CODE    /    280</text>
+<text x="472" y="302" fill="#f3f7ff" font-size="22" font-weight="700">逐项核对主条款与补充条款</text>
+<rect x="45" y="503" width="360" height="90" rx="12" fill="#192e48" stroke="#415982"/><text x="65" y="533" fill="#9dc8ff" font-size="16" font-weight="600">LLM    /    300</text>
+<text x="65" y="569" fill="#f3f7ff" font-size="22" font-weight="700">按原文生成引用摘要</text>
+<rect x="860" y="236" width="360" height="90" rx="12" fill="#332e2b" stroke="#a18149"/><text x="880" y="266" fill="#ffd58c" font-size="16" font-weight="600">IF-ELSE    /    310</text>
+<text x="880" y="302" fill="#f3f7ff" font-size="22" font-weight="700">首轮证据是否充分？</text>
+<rect x="452" y="503" width="360" height="90" rx="12" fill="#192e48" stroke="#415982"/><text x="472" y="533" fill="#9dc8ff" font-size="16" font-weight="600">CODE    /    311</text>
+<text x="472" y="569" fill="#f3f7ff" font-size="22" font-weight="700">定位缺失的条款</text>
+<rect x="860" y="503" width="360" height="90" rx="12" fill="#192e48" stroke="#415982"/><text x="880" y="533" fill="#9dc8ff" font-size="16" font-weight="600">CODE    /    315</text>
+<text x="880" y="569" fill="#f3f7ff" font-size="22" font-weight="700">记录首轮异常原因</text>
+<rect x="45" y="662" width="360" height="90" rx="12" fill="#192e48" stroke="#415982"/><text x="65" y="692" fill="#9dc8ff" font-size="16" font-weight="600">LLM    /    901</text>
+<text x="65" y="728" fill="#f3f7ff" font-size="22" font-weight="700">对照原问检查遗漏</text>
+<rect x="860" y="662" width="360" height="90" rx="12" fill="#192e48" stroke="#415982"/><text x="880" y="692" fill="#9dc8ff" font-size="16" font-weight="600">VARIABLE-AGGREGATOR    /    913</text>
+<text x="880" y="728" fill="#f3f7ff" font-size="22" font-weight="700">统一汇合核验结果与异常</text>
+<rect x="452" y="662" width="360" height="90" rx="12" fill="#332e2b" stroke="#a18149"/><text x="472" y="692" fill="#ffd58c" font-size="16" font-weight="600">VARIABLE-AGGREGATOR    /    920</text>
+<text x="472" y="728" fill="#f3f7ff" font-size="22" font-weight="700">汇合补查任务（最多一次）</text>
+</svg>
